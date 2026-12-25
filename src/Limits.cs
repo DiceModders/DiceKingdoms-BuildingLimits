@@ -84,8 +84,21 @@ internal static class Limits
         var kind = new Kind { Key = name };
         kind.Rule = Core.Lobby.Rules.Number("limits." + name, Pretty(name), suggested, 0, max, step, pieces ? "Counted in pieces." : null);
         kind.Rule.InGroup(_heading);
+        var typeName = type.name;
+        kind.Rule.LockedWhen(() => LockNote(typeName));
         Kinds.Add(kind);
         ByType[(int)type.name] = kind;
+    }
+
+    /// <summary>
+    /// While another mod decides this building's limit (ModCore: an island source that owns it, e.g. Technology limits for every building it has a
+    /// pair for), the row is shown locked with this note; ModCore ignores this mod's number for the building then. Null when not locked.
+    /// </summary>
+    private static string LockNote(BuildingTypeName type)
+    {
+        string owner = Core.Buildings.OwnerOf(type);
+        if (owner == null) return null;
+        return owner == "Technology limits" ? Tx.T("locked.techlimits") : Tx.T("locked", owner);
     }
 
     /// <summary>"GUARD_TOWER" -> "Guard Tower"; a number -> "Building 24" (only until the game's own name is known).</summary>

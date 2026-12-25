@@ -11,11 +11,15 @@ Lobby rules for Dice Kingdoms: the host sets how many buildings of each kind one
 - A building at its limit is greyed out in the build bar, and its tooltip shows how many the island has of how many it may have. Walls: a drag
   that would go over the limit is red and is not placed.
 - Computer players keep to the limits too.
+- The Satanism disaster turns a house into a Sorcerer Tower. If that makes too many, random Sorcerer Towers of the island burn down until it keeps
+  to the limit (the new one can be among them), and the game's log says so.
+- With [Technology limits](https://github.com/DiceModders/DiceKingdoms-TechLimits): a building that has a pair there follows only its pairs. Its row
+  here is locked ("Set by Technology limits") and its number is not used while the pair exists.
 - Only standing buildings count: a building that burnt down or was destroyed frees its place; ruins do not count.
 
 ## Lobby rules
 
-The numbers are in the *Building limits* settings window (**Settings > Lobby > Building limits: settings**). The titles are the game's own
+The numbers are in the *Building limits* settings window (the lobby's settings box, **Mods > Buildings > Building limits > Open**). The titles are the game's own
 building names in your language. The host edits them; everybody else sees the host's values.
 
 There is no switch: while every number is at its default nothing changes. As soon as the host changes one, every player in the match needs this
@@ -23,8 +27,8 @@ mod (ModCore compares the mods in the lobby).
 
 ## Install
 
-Needs BepInEx 6 (IL2CPP), [ModCore](https://github.com/DiceModders/DiceKingdoms-ModCore) 1.3.1 or newer and, to set the limits in the lobby,
-[ModBridge](https://github.com/DiceModders/DiceKingdoms-ModBridge) 1.1.0 or newer (with [UiKit](https://github.com/DiceModders/UiKit)). Put
+Needs BepInEx 6 (IL2CPP), [ModCore](https://github.com/DiceModders/DiceKingdoms-ModCore) 1.3.3 or newer and, to set the limits in the lobby,
+[ModBridge](https://github.com/DiceModders/DiceKingdoms-ModBridge) 1.2.0 or newer (with [UiKit](https://github.com/DiceModders/UiKit) 1.2.0). Put
 `DiceModders.BuildingLimits.dll` into `BepInEx\plugins`, with the game closed.
 
 ## Build
